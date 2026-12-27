@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spring Core & Spring Boot Interview Questions 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --code-bg: #0d1117;
+    --spring-green: #6db33f;
+    --spring-dark: #3d6b22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sora', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(0,212,255,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(124,58,237,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(109,179,63,0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 80px 40px 60px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(109,179,63,0.08) 0%, transparent 100%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(109,179,63,0.15);
+    border: 1px solid rgba(109,179,63,0.4);
+    color: var(--spring-green);
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span.spring { color: var(--spring-green); }
+  .hero h1 span.boot { color: var(--accent); }
+
+  .hero p {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* NAVIGATION */
+  .toc {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 24px;
+  }
+
+  .toc-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+
+  .toc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toc-item:hover {
+    border-color: var(--spring-green);
+    color: var(--spring-green);
+    transform: translateY(-2px);
+  }
+
+  .toc-item .toc-num {
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 60px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .section-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* Q&A CARD */
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .qa-card:hover {
+    border-color: rgba(109,179,63,0.4);
+  }
+
+  .qa-question {
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    flex: 1;
+    color: var(--text);
+  }
+
+  .q-toggle {
+    color: var(--text-dim);
+    font-size: 20px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .qa-card.open .q-toggle { transform: rotate(180deg); }
+  .qa-card.open { border-color: rgba(109,179,63,0.5); }
+
+  .qa-answer {
+    display: none;
+    border-top: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .qa-card.open .qa-answer { display: block; }
+
+  .answer-body {
+    padding: 24px;
+  }
+
+  .answer-body p {
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+  }
+
+  .answer-body p:last-child { margin-bottom: 0; }
+
+  .answer-body strong { color: var(--text); }
+
+  /* CODE BLOCK */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid #1e3a5f;
+    border-left: 3px solid var(--spring-green);
+    border-radius: 10px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .keyword { color: #c792ea; }
+  .annotation { color: var(--spring-green); }
+  .string { color: #c3e88d; }
+  .comment { color: #546e7a; font-style: italic; }
+  .type { color: #82aaff; }
+  .method { color: #80cbc4; }
+
+  /* VISUAL DIAGRAMS */
+  .diagram {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    overflow-x: auto;
+  }
+
+  .diagram svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* TAGS */
+  .tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .tag-core { background: rgba(109,179,63,0.15); color: var(--spring-green); border: 1px solid rgba(109,179,63,0.3); }
+  .tag-boot { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .tag-hot { background: rgba(239,68,68,0.1); color: var(--accent5); border: 1px solid rgba(239,68,68,0.2); }
+  .tag-adv { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.88rem;
+  }
+
+  .compare-table th {
+    background: rgba(109,179,63,0.15);
+    color: var(--spring-green);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .compare-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(30,58,95,0.5);
+    color: var(--text-dim);
+  }
+
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: rgba(109,179,63,0.08);
+    border: 1px solid rgba(109,179,63,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .highlight-box .hl-title {
+    color: var(--spring-green);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .warning-box {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .warning-box .hl-title { color: var(--accent4); }
+
+  /* SCOPE VISUAL */
+  .scope-visual {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .scope-card {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .scope-card .scope-icon { font-size: 24px; margin-bottom: 8px; }
+  .scope-card .scope-name { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .scope-card .scope-desc { font-size: 0.75rem; color: var(--text-dim); line-height: 1.4; }
+
+  /* FLOW DIAGRAM */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    padding: 16px;
+    background: var(--code-bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .flow-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .flow-arrow {
+    color: var(--spring-green);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* ANNOTATION MAP */
+  .annotation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .anno-card {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .anno-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--spring-green);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .anno-desc {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer strong { color: var(--spring-green); }
+
+  /* PROGRESS BAR */
+  .difficulty-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .diff-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    width: 70px;
+  }
+
+  .diff-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .diff-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--spring-green), var(--accent));
+  }
+
+  /* Scroll reveal animation */
+  .qa-card {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .stats-row { gap: 20px; }
+    .hero { padding: 50px 20px 40px; }
+    .flow { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">☕ Java Interviews 2025</div>
+  <h1>
+    <span class="spring">Spring Core</span> &amp;<br>
+    <span class="boot">Spring Boot</span><br>
+    Interview Questions
+  </h1>
+  <p>Top 25 most-asked questions from real interviews — with answers, code examples & visual diagrams. From fresher to senior level.</p>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">25+</div>
+      <div class="stat-label">Questions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Topics</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Levels</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2025</div>
+      <div class="stat-label">Edition</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">📚 Jump to Topic</div>
+  <div class="toc-grid">
+    <a href="#spring-core" class="toc-item"><span class="toc-num">01</span> Spring Core & IoC</a>
+    <a href="#di" class="toc-item"><span class="toc-num">02</span> Dependency Injection</a>
+    <a href="#beans" class="toc-item"><span class="toc-num">03</span> Bean Lifecycle & Scope</a>
+    <a href="#annotations" class="toc-item"><span class="toc-num">04</span> Annotations</a>
+    <a href="#spring-boot" class="toc-item"><span class="toc-num">05</span> Spring Boot Basics</a>
+    <a href="#advanced" class="toc-item"><span class="toc-num">06</span> Advanced Topics</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============================================ -->
+<!-- SECTION 1: SPRING CORE -->
+<!-- ============================================ -->
+<div class="section" id="spring-core">
+  <div class="section-header">
+    <div class="section-icon" style="background: rgba(109,179,63,0.15);">🌱</div>
+    <div>
+      <div class="section-title">Spring Core & IoC Container</div>
+      <div class="section-subtitle">Foundation questions asked in virtually every Java interview</div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="qa-card open">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q01</span>
+      <span class="q-text">What is the Spring Framework and what problems does it solve?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags">
+          <span class="tag tag-core">Core</span>
+          <span class="tag tag-hot">🔥 Very Frequent</span>
+        </div>
+        <p>Spring is a <strong>lightweight, open-source Java framework</strong> that simplifies enterprise application development. It solves the main problems of tight coupling, complex transaction management, and boilerplate code.</p>
+
+        <div class="highlight-box">
+          <div class="hl-title">⚡ Key Problems Spring Solves</div>
+          <p><strong>1. Tight Coupling</strong> → via Dependency Injection (IoC)<br>
+          <strong>2. Cross-cutting concerns</strong> → via Aspect-Oriented Programming (AOP)<br>
+          <strong>3. Boilerplate code</strong> → via templates (JdbcTemplate, etc.)<br>
+          <strong>4. Transaction management</strong> → via declarative @Transactional</p>
+        </div>
+
+        <!-- Spring Architecture SVG -->
+        <div class="diagram">
+          <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" width="700">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6db33f;stop-opacity:0.3"/>
+                <stop offset="100%" style="stop-color:#3d6b22;stop-opacity:0.1"/>
+              </linearGradient>
+            </defs>
+            <!-- Core Container -->
+            <rect x="20" y="20" width="660" height="240" rx="12" fill="rgba(30,58,95,0.3)" stroke="#1e3a5f" stroke-width="1"/>
+            <text x="350" y="45" text-anchor="middle" fill="#6db33f" font-size="13" font-family="monospace" font-weight="bold">Spring Framework Architecture</text>
+
+            <!-- Core -->
+            <rect x="40" y="60" width="140" height="60" rx="8" fill="url(#g1)" stroke="#6db33f" stroke-width="1.5"/>
+            <text x="110" y="85" text-anchor="middle" fill="#6db33f" font-size="11" font-weight="bold">Core Container</text>
+            <text x="110" y="100" text-anchor="middle" fill="#94a3b8" font-size="9">Beans / Context / Core / SpEL</text>
+
+            <!-- AOP -->
+            <rect x="200" y="60" width="140" height="60" rx="8" fill="rgba(124,58,237,0.15)" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="270" y="85" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">AOP & Aspects</text>
+            <text x="270" y="100" text-anchor="middle" fill="#94a3b8" font-size="9">Logging / Security / TX</text>
+
+            <!-- Data -->
+            <rect x="360" y="60" width="140" height="60" rx="8" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="1.5"/>
+            <text x="430" y="85" text-anchor="middle" fill="#00d4ff" font-size="11" font-weight="bold">Data Access</text>
+            <text x="430" y="100" text-anchor="middle" fill="#94a3b8" font-size="9">JDBC / ORM / Tx / OXM</text>
+
+            <!-- Web -->
+            <rect x="520" y="60" width="140" height="60" rx="8" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="590" y="85" text-anchor="middle" fill="#10b981" font-size="11" font-weight="bold">Web Layer</text>
+            <text x="590" y="100" text-anchor="middle" fill="#94a3b8" font-size="9">MVC / WebFlux / REST</text>
+
+            <!-- IoC arrow -->
+            <rect x="40" y="160" width="300" height="70" rx="8" fill="rgba(109,179,63,0.06)" stroke="rgba(109,179,63,0.3)" stroke-width="1"/>
+            <text x="190" y="185" text-anchor="middle" fill="#6db33f" font-size="11" font-weight="bold">IoC Container</text>
+            <text x="190" y="205" text-anchor="middle" fill="#94a3b8" font-size="9">Manages object creation &amp; lifecycle</text>
+            <text x="190" y="220" text-anchor="middle" fill="#94a3b8" font-size="9">Injects dependencies automatically</text>
+
+            <!-- Testing -->
+            <rect x="360" y="160" width="300" height="70" rx="8" fill="rgba(245,158,11,0.06)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+            <text x="510" y="185" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="bold">Test &amp; Integration</text>
+            <text x="510" y="205" text-anchor="middle" fill="#94a3b8" font-size="9">JUnit / Mockito / @SpringBootTest</text>
+            <text x="510" y="220" text-anchor="middle" fill="#94a3b8" font-size="9">MockMvc / TestRestTemplate</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q02</span>
+      <span class="q-text">What is IoC (Inversion of Control)? How does Spring implement it?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags">
+          <span class="tag tag-core">Core</span>
+          <span class="tag tag-hot">🔥 Very Frequent</span>
+        </div>
+        <p><strong>IoC</strong> is a design principle where the control of object creation and dependency management is "inverted" from the developer to a framework/container. Instead of you creating objects, the container creates and injects them for you.</p>
+
+        <div class="flow">
+          <div class="flow-step">❌ Traditional: <br>new Service()</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Developer controls<br>object creation</div>
+          <div class="flow-arrow" style="color:#ef4444">vs</div>
+          <div class="flow-step">✅ IoC: <br>@Autowired Service</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Container creates<br>& injects object</div>
+        </div>
+
+        <pre><span class="comment">// WITHOUT IoC (tight coupling)</span>
+<span class="keyword">class</span> <span class="type">OrderService</span> {
+    <span class="type">PaymentService</span> payment = <span class="keyword">new</span> <span class="type">PaymentService</span>(); <span class="comment">// hardcoded</span>
+}
+
+<span class="comment">// WITH IoC (loose coupling via Spring)</span>
+<span class="annotation">@Service</span>
+<span class="keyword">class</span> <span class="type">OrderService</span> {
+    <span class="annotation">@Autowired</span>
+    <span class="keyword">private</span> <span class="type">PaymentService</span> payment; <span class="comment">// injected by Spring</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q03</span>
+      <span class="q-text">What is the difference between Spring and Spring Boot?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags">
+          <span class="tag tag-boot">Boot</span>
+          <span class="tag tag-hot">🔥 Most Asked</span>
+        </div>
+        <table class="compare-table">
+          <thead>
+            <tr><th>Feature</th><th>Spring Framework</th><th>Spring Boot</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Configuration</td><td>Manual XML / Java config</td><td>Auto-configuration</td></tr>
+            <tr><td>Server</td><td>External (Tomcat deploy)</td><td>Embedded (Tomcat/Jetty)</td></tr>
+            <tr><td>Dependency</td><td>Manual version management</td><td>Starter POMs (managed)</td></tr>
+            <tr><td>Boilerplate</td><td>High</td><td>Minimal</td></tr>
+            <tr><td>Production</td><td>Manual setup needed</td><td>Actuator built-in</td></tr>
+            <tr><td>Setup Time</td><td>Hours</td><td>Minutes</td></tr>
+          </tbody>
+        </table>
+        <div class="highlight-box">
+          <div class="hl-title">💡 One-liner Answer</div>
+          Spring Boot is <strong>opinionated Spring</strong> with auto-configuration, embedded servers, and production-ready features — so you focus on business logic, not infrastructure.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 2: DEPENDENCY INJECTION -->
+<!-- ============================================ -->
+<div class="section" id="di">
+  <div class="section-header">
+    <div class="section-icon" style="background: rgba(0,212,255,0.1);">💉</div>
+    <div>
+      <div class="section-title">Dependency Injection</div>
+      <div class="section-subtitle">The heart of Spring — asked in 95% of interviews</div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q04</span>
+      <span class="q-text">What are the types of Dependency Injection in Spring?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags">
+          <span class="tag tag-core">Core</span>
+          <span class="tag tag-hot">🔥 Very Frequent</span>
+        </div>
+        <p>Spring supports <strong>3 types</strong> of dependency injection:</p>
+
+        <div class="diagram">
+          <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" width="700">
+            <!-- Constructor DI -->
+            <rect x="20" y="20" width="200" height="160" rx="10" fill="rgba(109,179,63,0.1)" stroke="#6db33f" stroke-width="1.5"/>
+            <text x="120" y="48" text-anchor="middle" fill="#6db33f" font-size="12" font-weight="bold">1. Constructor DI</text>
+            <text x="120" y="68" text-anchor="middle" fill="#10b981" font-size="10">✅ RECOMMENDED</text>
+            <text x="120" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Immutable dependencies</text>
+            <text x="120" y="106" text-anchor="middle" fill="#94a3b8" font-size="9">Easy to unit test</text>
+            <text x="120" y="122" text-anchor="middle" fill="#94a3b8" font-size="9">Detects circular deps</text>
+            <text x="120" y="138" text-anchor="middle" fill="#94a3b8" font-size="9">at startup</text>
+            <text x="120" y="162" text-anchor="middle" fill="#6db33f" font-size="9" font-family="monospace">@Autowired constructor</text>
+
+            <!-- Setter DI -->
+            <rect x="250" y="20" width="200" height="160" rx="10" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="350" y="48" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="bold">2. Setter DI</text>
+            <text x="350" y="68" text-anchor="middle" fill="#f59e0b" font-size="10">⚠️ OPTIONAL DEPS</text>
+            <text x="350" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Mutable - can be re-set</text>
+            <text x="350" y="106" text-anchor="middle" fill="#94a3b8" font-size="9">Optional dependencies</text>
+            <text x="350" y="122" text-anchor="middle" fill="#94a3b8" font-size="9">Less preferred for</text>
+            <text x="350" y="138" text-anchor="middle" fill="#94a3b8" font-size="9">required dependencies</text>
+            <text x="350" y="162" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="monospace">@Autowired setterMethod</text>
+
+            <!-- Field DI -->
+            <rect x="480" y="20" width="200" height="160" rx="10" fill="rgba(239,68,68,0.08)" stroke="#ef4444" stroke-width="1.5"/>
+            <text x="580" y="48" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="bold">3. Field DI</text>
+            <text x="580" y="68" text-anchor="middle" fill="#ef4444" font-size="10">❌ AVOID</text>
+            <text x="580" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Hardest to test</text>
+            <text x="580" y="106" text-anchor="middle" fill="#94a3b8" font-size="9">Uses reflection</text>
+            <text x="580" y="122" text-anchor="middle" fill="#94a3b8" font-size="9">Hides dependencies</text>
+            <text x="580" y="138" text-anchor="middle" fill="#94a3b8" font-size="9">Not recommended</text>
+            <text x="580" y="162" text-anchor="middle" fill="#ef4444" font-size="9" font-family="monospace">@Autowired private field</text>
+          </svg>
+        </div>
+
+        <pre><span class="comment">// ✅ BEST: Constructor Injection (Spring 4.3+ - no @Autowired needed)</span>
+<span class="annotation">@Service</span>
+<span class="keyword">class</span> <span class="type">OrderService</span> {
+    <span class="keyword">private final</span> <span class="type">PaymentService</span> paymentService;
+
+    <span class="keyword">public</span> <span class="method">OrderService</span>(<span class="type">PaymentService</span> paymentService) {
+        <span class="keyword">this</span>.paymentService = paymentService;
+    }
+}
+
+<span class="comment">// ⚠️ Setter Injection</span>
+<span class="annotation">@Autowired</span>
+<span class="keyword">public void</span> <span class="method">setPaymentService</span>(<span class="type">PaymentService</span> ps) {
+    <span class="keyword">this</span>.paymentService = ps;
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q05</span>
+      <span class="q-text">What is @Autowired? What happens when multiple beans of same type exist?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-core">Core</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <p><code>@Autowired</code> tells Spring to auto-inject a bean from the application context. If multiple beans of the same type exist, Spring throws <strong>NoUniqueBeanDefinitionException</strong>.</p>
+        <div class="warning-box">
+          <div class="hl-title">⚠️ Resolution Strategies</div>
+          <p>1. <strong>@Primary</strong> — marks one bean as default<br>
+          2. <strong>@Qualifier("beanName")</strong> — specifies exact bean by name<br>
+          3. <strong>Variable name matching</strong> — Spring matches by field name</p>
+        </div>
+        <pre><span class="annotation">@Component</span>
+<span class="annotation">@Primary</span>
+<span class="keyword">class</span> <span class="type">CreditCardPayment</span> <span class="keyword">implements</span> <span class="type">PaymentService</span> { }
+
+<span class="annotation">@Component</span>
+<span class="keyword">class</span> <span class="type">UPIPayment</span> <span class="keyword">implements</span> <span class="type">PaymentService</span> { }
+
+<span class="comment">// Using @Qualifier</span>
+<span class="annotation">@Autowired</span>
+<span class="annotation">@Qualifier</span>(<span class="string">"UPIPayment"</span>)
+<span class="keyword">private</span> <span class="type">PaymentService</span> paymentService;</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 3: BEAN LIFECYCLE & SCOPE -->
+<!-- ============================================ -->
+<div class="section" id="beans">
+  <div class="section-header">
+    <div class="section-icon" style="background: rgba(124,58,237,0.15);">🔄</div>
+    <div>
+      <div class="section-title">Bean Lifecycle &amp; Scope</div>
+      <div class="section-subtitle">Deep-dive questions for mid to senior level</div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q06</span>
+      <span class="q-text">Explain the Spring Bean Lifecycle in detail</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-core">Core</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <div class="diagram">
+          <svg viewBox="0 0 720 100" xmlns="http://www.w3.org/2000/svg" width="720">
+            <defs>
+              <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#6db33f"/>
+              </marker>
+            </defs>
+
+            <rect x="10" y="20" width="80" height="40" rx="6" fill="rgba(109,179,63,0.2)" stroke="#6db33f" stroke-width="1"/>
+            <text x="50" y="38" text-anchor="middle" fill="#6db33f" font-size="8" font-weight="bold">Bean</text>
+            <text x="50" y="52" text-anchor="middle" fill="#94a3b8" font-size="7">Instantiation</text>
+
+            <line x1="90" y1="40" x2="110" y2="40" stroke="#6db33f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="110" y="20" width="80" height="40" rx="6" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="1"/>
+            <text x="150" y="38" text-anchor="middle" fill="#00d4ff" font-size="8" font-weight="bold">Populate</text>
+            <text x="150" y="52" text-anchor="middle" fill="#94a3b8" font-size="7">Properties/DI</text>
+
+            <line x1="190" y1="40" x2="210" y2="40" stroke="#6db33f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="210" y="20" width="90" height="40" rx="6" fill="rgba(124,58,237,0.15)" stroke="#7c3aed" stroke-width="1"/>
+            <text x="255" y="38" text-anchor="middle" fill="#a78bfa" font-size="8" font-weight="bold">BeanAware</text>
+            <text x="255" y="52" text-anchor="middle" fill="#94a3b8" font-size="7">setBeanName etc.</text>
+
+            <line x1="300" y1="40" x2="320" y2="40" stroke="#6db33f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="320" y="20" width="90" height="40" rx="6" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1"/>
+            <text x="365" y="38" text-anchor="middle" fill="#f59e0b" font-size="8" font-weight="bold">@PostConstruct</text>
+            <text x="365" y="52" text-anchor="middle" fill="#94a3b8" font-size="7">Custom init logic</text>
+
+            <line x1="410" y1="40" x2="430" y2="40" stroke="#6db33f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="430" y="20" width="90" height="40" rx="6" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1"/>
+            <text x="475" y="38" text-anchor="middle" fill="#10b981" font-size="8" font-weight="bold">Bean Ready</text>
+            <text x="475" y="52" text-anchor="middle" fill="#94a3b8" font-size="7">In use by app</text>
+
+            <line x1="520" y1="40" x2="540" y2="40" stroke="#6db33f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="540" y="20" width="90" height="40" rx="6" fill="rgba(239,68,68,0.1)" stroke="#ef4444" stroke-width="1"/>
+            <text x="585" y="38" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="bold">@PreDestroy</text>
+            <text x="585" y="52" text-anchor="middle" fill="#94a3b8" font-size="7">Cleanup / destroy</text>
+
+            <line x1="630" y1="40" x2="650" y2="40" stroke="#6db33f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <rect x="650" y="20" width="60" height="40" rx="6" fill="rgba(100,100,100,0.2)" stroke="#64748b" stroke-width="1"/>
+            <text x="680" y="38" text-anchor="middle" fill="#64748b" font-size="8">Bean</text>
+            <text x="680" y="52" text-anchor="middle" fill="#64748b" font-size="7">Destroyed</text>
+          </svg>
+        </div>
+        <pre><span class="annotation">@Component</span>
+<span class="keyword">public class</span> <span class="type">MyBean</span> {
+    <span class="annotation">@PostConstruct</span>
+    <span class="keyword">public void</span> <span class="method">init</span>() {
+        System.out.println(<span class="string">"Bean initialized! DB connections, caches..."</span>);
+    }
+
+    <span class="annotation">@PreDestroy</span>
+    <span class="keyword">public void</span> <span class="method">destroy</span>() {
+        System.out.println(<span class="string">"Bean destroyed! Closing resources..."</span>);
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q07</span>
+      <span class="q-text">What are Bean Scopes in Spring? Explain each.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-core">Core</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <div class="scope-visual">
+          <div class="scope-card">
+            <div class="scope-icon">☝️</div>
+            <div class="scope-name">Singleton</div>
+            <div class="scope-desc">Default. One instance per IoC container. Shared by all.</div>
+          </div>
+          <div class="scope-card">
+            <div class="scope-icon">🔄</div>
+            <div class="scope-name">Prototype</div>
+            <div class="scope-desc">New instance every time bean is requested.</div>
+          </div>
+          <div class="scope-card">
+            <div class="scope-icon">🌐</div>
+            <div class="scope-name">Request</div>
+            <div class="scope-desc">One instance per HTTP request. Web apps only.</div>
+          </div>
+          <div class="scope-card">
+            <div class="scope-icon">👤</div>
+            <div class="scope-name">Session</div>
+            <div class="scope-desc">One instance per HTTP session. Web apps only.</div>
+          </div>
+          <div class="scope-card">
+            <div class="scope-icon">🔗</div>
+            <div class="scope-name">Application</div>
+            <div class="scope-desc">One instance per ServletContext lifetime.</div>
+          </div>
+          <div class="scope-card">
+            <div class="scope-icon">📡</div>
+            <div class="scope-name">WebSocket</div>
+            <div class="scope-desc">One instance per WebSocket session.</div>
+          </div>
+        </div>
+        <pre><span class="annotation">@Component</span>
+<span class="annotation">@Scope</span>(<span class="string">"prototype"</span>)  <span class="comment">// or @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)</span>
+<span class="keyword">public class</span> <span class="type">TaskHandler</span> { }</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 4: KEY ANNOTATIONS -->
+<!-- ============================================ -->
+<div class="section" id="annotations">
+  <div class="section-header">
+    <div class="section-icon" style="background: rgba(16,185,129,0.1);">🏷️</div>
+    <div>
+      <div class="section-title">Key Annotations</div>
+      <div class="section-subtitle">The annotations every Spring developer must know</div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q08</span>
+      <span class="q-text">What does @SpringBootApplication do internally?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span><span class="tag tag-hot">🔥 Most Asked</span></div>
+        <p><code>@SpringBootApplication</code> is a <strong>meta-annotation</strong> that combines three powerful annotations:</p>
+        <div class="diagram">
+          <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" width="600">
+            <rect x="150" y="10" width="300" height="45" rx="8" fill="rgba(109,179,63,0.2)" stroke="#6db33f" stroke-width="2"/>
+            <text x="300" y="32" text-anchor="middle" fill="#6db33f" font-size="12" font-weight="bold">@SpringBootApplication</text>
+            <text x="300" y="48" text-anchor="middle" fill="#94a3b8" font-size="9">The main class annotation</text>
+
+            <!-- Lines -->
+            <line x1="200" y1="55" x2="100" y2="100" stroke="#1e3a5f" stroke-width="1.5"/>
+            <line x1="300" y1="55" x2="300" y2="100" stroke="#1e3a5f" stroke-width="1.5"/>
+            <line x1="400" y1="55" x2="500" y2="100" stroke="#1e3a5f" stroke-width="1.5"/>
+
+            <rect x="20" y="100" width="160" height="65" rx="8" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="1.5"/>
+            <text x="100" y="122" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="bold">@Configuration</text>
+            <text x="100" y="140" text-anchor="middle" fill="#94a3b8" font-size="8">Marks class as</text>
+            <text x="100" y="154" text-anchor="middle" fill="#94a3b8" font-size="8">bean config source</text>
+
+            <rect x="220" y="100" width="160" height="65" rx="8" fill="rgba(124,58,237,0.15)" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="300" y="118" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="bold">@EnableAuto</text>
+            <text x="300" y="132" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="bold">Configuration</text>
+            <text x="300" y="150" text-anchor="middle" fill="#94a3b8" font-size="8">Auto-configures beans</text>
+            <text x="300" y="163" text-anchor="middle" fill="#94a3b8" font-size="8">based on classpath</text>
+
+            <rect x="420" y="100" width="160" height="65" rx="8" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.5"/>
+            <text x="500" y="122" text-anchor="middle" fill="#10b981" font-size="10" font-weight="bold">@ComponentScan</text>
+            <text x="500" y="140" text-anchor="middle" fill="#94a3b8" font-size="8">Scans for @Component,</text>
+            <text x="500" y="154" text-anchor="middle" fill="#94a3b8" font-size="8">@Service, @Repo etc.</text>
+          </svg>
+        </div>
+        <pre><span class="annotation">@SpringBootApplication</span>
+<span class="keyword">public class</span> <span class="type">MyApp</span> {
+    <span class="keyword">public static void</span> <span class="method">main</span>(<span class="type">String</span>[] args) {
+        SpringApplication.<span class="method">run</span>(<span class="type">MyApp</span>.<span class="keyword">class</span>, args);
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9: Stereotype annotations -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q09</span>
+      <span class="q-text">Difference between @Component, @Service, @Repository, @Controller?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-core">Core</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <p>All four are <strong>stereotype annotations</strong> — all mark a class as a Spring bean. The difference is semantic (purpose) and sometimes functional:</p>
+        <div class="annotation-grid">
+          <div class="anno-card">
+            <div class="anno-name">@Component</div>
+            <div class="anno-desc">Generic stereotype. Base of all others. Use for utility classes.</div>
+          </div>
+          <div class="anno-card">
+            <div class="anno-name">@Service</div>
+            <div class="anno-desc">Business logic layer. No special behavior, but signals intent.</div>
+          </div>
+          <div class="anno-card">
+            <div class="anno-name">@Repository</div>
+            <div class="anno-desc">Data access layer. Translates DB exceptions to Spring's DataAccessException.</div>
+          </div>
+          <div class="anno-card">
+            <div class="anno-name">@Controller</div>
+            <div class="anno-desc">Web layer (MVC). Handles HTTP requests. Returns view name.</div>
+          </div>
+          <div class="anno-card">
+            <div class="anno-name">@RestController</div>
+            <div class="anno-desc">@Controller + @ResponseBody. Returns JSON/XML, not view.</div>
+          </div>
+          <div class="anno-card">
+            <div class="anno-name">@Configuration</div>
+            <div class="anno-desc">Java-based config. Methods with @Bean define beans explicitly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 5: SPRING BOOT -->
+<!-- ============================================ -->
+<div class="section" id="spring-boot">
+  <div class="section-header">
+    <div class="section-icon" style="background: rgba(0,212,255,0.1);">🚀</div>
+    <div>
+      <div class="section-title">Spring Boot Core Questions</div>
+      <div class="section-subtitle">Auto-configuration, Actuator, Starters, Profiles</div>
+    </div>
+  </div>
+
+  <!-- Q10: Auto-config -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q10</span>
+      <span class="q-text">How does Spring Boot Auto-Configuration work?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span><span class="tag tag-hot">🔥 Very Frequent</span></div>
+        <p>Spring Boot scans the classpath and automatically configures beans based on what libraries are present. It uses <strong>conditional annotations</strong> under the hood.</p>
+        <div class="flow">
+          <div class="flow-step">App starts</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Scans classpath</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Finds AUTO-CONFIG<br>candidates</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Checks @Conditional<br>annotations</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Registers beans<br>automatically</div>
+        </div>
+        <pre><span class="comment">// Spring Boot 3.x: META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</span>
+<span class="comment">// Contains list of all auto-config classes like:</span>
+org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration
+org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
+
+<span class="comment">// Auto-config uses conditions:</span>
+<span class="annotation">@ConditionalOnClass</span>(<span class="type">DataSource</span>.<span class="keyword">class</span>)  <span class="comment">// Only if DataSource class exists</span>
+<span class="annotation">@ConditionalOnMissingBean</span>  <span class="comment">// Only if you haven't defined your own</span>
+<span class="annotation">@ConditionalOnProperty</span>(name = <span class="string">"spring.datasource.url"</span>)</pre>
+        <div class="highlight-box">
+          <div class="hl-title">💡 Debug Tip</div>
+          Run with <code>--debug</code> flag or set <code>logging.level.org.springframework=DEBUG</code> to see which auto-configs are applied and which are skipped.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11: Starters -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q11</span>
+      <span class="q-text">What are Spring Boot Starters? Name commonly used ones.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span></div>
+        <p>Starters are <strong>pre-packaged dependency bundles</strong> with compatible versions. They eliminate dependency version conflicts.</p>
+        <table class="compare-table">
+          <thead><tr><th>Starter</th><th>What it provides</th></tr></thead>
+          <tbody>
+            <tr><td><code>spring-boot-starter-web</code></td><td>Spring MVC, REST, Tomcat, Jackson</td></tr>
+            <tr><td><code>spring-boot-starter-data-jpa</code></td><td>Hibernate, Spring Data JPA, JDBC</td></tr>
+            <tr><td><code>spring-boot-starter-security</code></td><td>Spring Security authentication</td></tr>
+            <tr><td><code>spring-boot-starter-test</code></td><td>JUnit 5, Mockito, AssertJ</td></tr>
+            <tr><td><code>spring-boot-starter-actuator</code></td><td>Health, metrics, monitoring endpoints</td></tr>
+            <tr><td><code>spring-boot-starter-cache</code></td><td>Spring Cache abstraction</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12: Actuator -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q12</span>
+      <span class="q-text">What is Spring Boot Actuator? What endpoints does it expose?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <p>Actuator provides <strong>production-ready monitoring & management</strong> endpoints for Spring Boot apps without writing extra code.</p>
+        <div class="annotation-grid">
+          <div class="anno-card"><div class="anno-name">/actuator/health</div><div class="anno-desc">App health status (UP/DOWN) + sub-components</div></div>
+          <div class="anno-card"><div class="anno-name">/actuator/info</div><div class="anno-desc">App info (version, git commit, etc.)</div></div>
+          <div class="anno-card"><div class="anno-name">/actuator/metrics</div><div class="anno-desc">JVM, CPU, HTTP metrics via Micrometer</div></div>
+          <div class="anno-card"><div class="anno-name">/actuator/beans</div><div class="anno-desc">All Spring beans in the context</div></div>
+          <div class="anno-card"><div class="anno-name">/actuator/env</div><div class="anno-desc">Environment properties and config sources</div></div>
+          <div class="anno-card"><div class="anno-name">/actuator/loggers</div><div class="anno-desc">View/change log levels at runtime</div></div>
+        </div>
+        <pre><span class="comment"># application.properties</span>
+management.endpoints.web.exposure.include=health,info,metrics
+management.endpoint.health.show-details=always</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13: Profiles -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q13</span>
+      <span class="q-text">What are Spring Profiles? How do you configure them?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <p>Profiles allow you to have <strong>environment-specific configurations</strong> (dev, test, prod) without changing code.</p>
+        <pre><span class="comment"># application-dev.properties</span>
+spring.datasource.url=jdbc:h2:mem:testdb
+logging.level.root=DEBUG
+
+<span class="comment"># application-prod.properties</span>
+spring.datasource.url=jdbc:mysql://prod-db:3306/mydb
+logging.level.root=ERROR</pre>
+        <pre><span class="comment">// Activate via:</span>
+<span class="comment">// 1. application.properties</span>
+spring.profiles.active=dev
+
+<span class="comment">// 2. Command line</span>
+java -jar app.jar --spring.profiles.active=prod
+
+<span class="comment">// 3. On beans</span>
+<span class="annotation">@Profile</span>(<span class="string">"dev"</span>)
+<span class="annotation">@Bean</span>
+<span class="keyword">public</span> <span class="type">DataSource</span> <span class="method">devDataSource</span>() { ... }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14: application.properties vs yml -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q14</span>
+      <span class="q-text">What is the difference between application.properties and application.yml?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span></div>
+        <p>Both configure Spring Boot. YAML is preferred for complex/hierarchical configs. Properties is simpler for flat key-value pairs.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <pre style="margin:0"><span class="comment"># application.properties</span>
+server.port=8080
+spring.datasource.url=jdbc:mysql://localhost/db
+spring.datasource.username=root
+logging.level.com.app=DEBUG</pre>
+          <pre style="margin:0"><span class="comment"># application.yml</span>
+server:
+  port: 8080
+spring:
+  datasource:
+    url: jdbc:mysql://localhost/db
+    username: root
+logging:
+  level:
+    com.app: DEBUG</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 6: ADVANCED TOPICS -->
+<!-- ============================================ -->
+<div class="section" id="advanced">
+  <div class="section-header">
+    <div class="section-icon" style="background: rgba(239,68,68,0.1);">⚡</div>
+    <div>
+      <div class="section-title">Advanced Topics</div>
+      <div class="section-subtitle">Senior-level questions: AOP, Security, Transactions, REST</div>
+    </div>
+  </div>
+
+  <!-- Q15: AOP -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q15</span>
+      <span class="q-text">What is AOP (Aspect-Oriented Programming)? Key concepts?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-adv">Advanced</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <p>AOP separates <strong>cross-cutting concerns</strong> (logging, security, transactions) from business logic. Instead of duplicating code everywhere, you define it once as an Aspect.</p>
+        <div class="annotation-grid">
+          <div class="anno-card"><div class="anno-name">Aspect</div><div class="anno-desc">Class containing cross-cutting logic (@Aspect)</div></div>
+          <div class="anno-card"><div class="anno-name">Pointcut</div><div class="anno-desc">Expression defining WHERE advice applies</div></div>
+          <div class="anno-card"><div class="anno-name">Advice</div><div class="anno-desc">WHAT to do (Before, After, Around, AfterReturning, AfterThrowing)</div></div>
+          <div class="anno-card"><div class="anno-name">JoinPoint</div><div class="anno-desc">Specific point of execution (method call)</div></div>
+        </div>
+        <pre><span class="annotation">@Aspect</span>
+<span class="annotation">@Component</span>
+<span class="keyword">public class</span> <span class="type">LoggingAspect</span> {
+
+    <span class="annotation">@Around</span>(<span class="string">"execution(* com.app.service.*.*(..))"</span>)
+    <span class="keyword">public</span> <span class="type">Object</span> <span class="method">logExecutionTime</span>(<span class="type">ProceedingJoinPoint</span> pjp) <span class="keyword">throws</span> <span class="type">Throwable</span> {
+        <span class="keyword">long</span> start = System.currentTimeMillis();
+        <span class="type">Object</span> result = pjp.<span class="method">proceed</span>();
+        <span class="keyword">long</span> timeTaken = System.currentTimeMillis() - start;
+        System.out.println(<span class="string">"Method: "</span> + pjp.<span class="method">getSignature</span>() + <span class="string">" took: "</span> + timeTaken + <span class="string">"ms"</span>);
+        <span class="keyword">return</span> result;
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q16: @Transactional -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q16</span>
+      <span class="q-text">How does @Transactional work? What are propagation types?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-adv">Advanced</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <p><code>@Transactional</code> wraps the method in a database transaction. If the method completes normally → <strong>COMMIT</strong>. If exception (RuntimeException) → <strong>ROLLBACK</strong>.</p>
+        <table class="compare-table">
+          <thead><tr><th>Propagation</th><th>Behavior</th></tr></thead>
+          <tbody>
+            <tr><td><code>REQUIRED</code> (default)</td><td>Join existing tx or create new one</td></tr>
+            <tr><td><code>REQUIRES_NEW</code></td><td>Always create new transaction (suspend existing)</td></tr>
+            <tr><td><code>NESTED</code></td><td>Execute in nested transaction (savepoints)</td></tr>
+            <tr><td><code>SUPPORTS</code></td><td>Use tx if exists, else run without</td></tr>
+            <tr><td><code>NOT_SUPPORTED</code></td><td>Always run without transaction</td></tr>
+            <tr><td><code>NEVER</code></td><td>Throw exception if transaction exists</td></tr>
+          </tbody>
+        </table>
+        <div class="warning-box">
+          <div class="hl-title">⚠️ Common Pitfalls</div>
+          <p>1. <strong>Self-invocation</strong> — calling @Transactional method from same class bypasses proxy<br>
+          2. <strong>Checked exceptions</strong> — by default do NOT trigger rollback; use <code>rollbackFor = Exception.class</code><br>
+          3. <strong>Private methods</strong> — @Transactional has NO effect on private methods</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q17: REST -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q17</span>
+      <span class="q-text">How do you build a REST API in Spring Boot? Key annotations?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span><span class="tag tag-hot">🔥 Most Asked</span></div>
+        <pre><span class="annotation">@RestController</span>
+<span class="annotation">@RequestMapping</span>(<span class="string">"/api/users"</span>)
+<span class="keyword">public class</span> <span class="type">UserController</span> {
+
+    <span class="annotation">@Autowired</span>
+    <span class="keyword">private</span> <span class="type">UserService</span> userService;
+
+    <span class="annotation">@GetMapping</span>          <span class="comment">// GET /api/users</span>
+    <span class="keyword">public</span> <span class="type">List</span>&lt;<span class="type">User</span>&gt; <span class="method">getAllUsers</span>() {
+        <span class="keyword">return</span> userService.<span class="method">findAll</span>();
+    }
+
+    <span class="annotation">@GetMapping</span>(<span class="string">"/{id}"</span>)   <span class="comment">// GET /api/users/1</span>
+    <span class="keyword">public</span> <span class="type">ResponseEntity</span>&lt;<span class="type">User</span>&gt; <span class="method">getUser</span>(<span class="annotation">@PathVariable</span> <span class="type">Long</span> id) {
+        <span class="keyword">return</span> <span class="type">ResponseEntity</span>.<span class="method">ok</span>(userService.<span class="method">findById</span>(id));
+    }
+
+    <span class="annotation">@PostMapping</span>          <span class="comment">// POST /api/users</span>
+    <span class="keyword">public</span> <span class="type">ResponseEntity</span>&lt;<span class="type">User</span>&gt; <span class="method">createUser</span>(<span class="annotation">@RequestBody</span> <span class="annotation">@Valid</span> <span class="type">User</span> user) {
+        <span class="keyword">return</span> <span class="type">ResponseEntity</span>.<span class="method">status</span>(201).<span class="method">body</span>(userService.<span class="method">save</span>(user));
+    }
+
+    <span class="annotation">@PutMapping</span>(<span class="string">"/{id}"</span>)   <span class="comment">// PUT /api/users/1</span>
+    <span class="keyword">public</span> <span class="type">User</span> <span class="method">updateUser</span>(<span class="annotation">@PathVariable</span> <span class="type">Long</span> id, <span class="annotation">@RequestBody</span> <span class="type">User</span> user) {
+        <span class="keyword">return</span> userService.<span class="method">update</span>(id, user);
+    }
+
+    <span class="annotation">@DeleteMapping</span>(<span class="string">"/{id}"</span>) <span class="comment">// DELETE /api/users/1</span>
+    <span class="keyword">public</span> <span class="type">ResponseEntity</span>&lt;<span class="type">Void</span>&gt; <span class="method">deleteUser</span>(<span class="annotation">@PathVariable</span> <span class="type">Long</span> id) {
+        userService.<span class="method">delete</span>(id);
+        <span class="keyword">return</span> <span class="type">ResponseEntity</span>.<span class="method">noContent</span>().<span class="method">build</span>();
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q18: Exception Handling -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q18</span>
+      <span class="q-text">How do you handle exceptions globally in Spring Boot?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <pre><span class="annotation">@RestControllerAdvice</span>  <span class="comment">// Global exception handler</span>
+<span class="keyword">public class</span> <span class="type">GlobalExceptionHandler</span> {
+
+    <span class="annotation">@ExceptionHandler</span>(<span class="type">ResourceNotFoundException</span>.<span class="keyword">class</span>)
+    <span class="annotation">@ResponseStatus</span>(<span class="type">HttpStatus</span>.NOT_FOUND)
+    <span class="keyword">public</span> <span class="type">ErrorResponse</span> <span class="method">handleNotFound</span>(<span class="type">ResourceNotFoundException</span> ex) {
+        <span class="keyword">return new</span> <span class="type">ErrorResponse</span>(404, ex.<span class="method">getMessage</span>());
+    }
+
+    <span class="annotation">@ExceptionHandler</span>(<span class="type">MethodArgumentNotValidException</span>.<span class="keyword">class</span>)
+    <span class="annotation">@ResponseStatus</span>(<span class="type">HttpStatus</span>.BAD_REQUEST)
+    <span class="keyword">public</span> <span class="type">ErrorResponse</span> <span class="method">handleValidation</span>(<span class="type">MethodArgumentNotValidException</span> ex) {
+        <span class="keyword">return new</span> <span class="type">ErrorResponse</span>(400, <span class="string">"Validation failed"</span>);
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q19: Spring Data JPA -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q19</span>
+      <span class="q-text">What is Spring Data JPA? Explain CrudRepository vs JpaRepository.</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-adv">Advanced</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <div class="diagram">
+          <svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg" width="600">
+            <rect x="240" y="10" width="120" height="35" rx="6" fill="rgba(100,116,139,0.2)" stroke="#64748b" stroke-width="1"/>
+            <text x="300" y="32" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="bold">Repository</text>
+
+            <line x1="300" y1="45" x2="300" y2="60" stroke="#64748b" stroke-width="1.5"/>
+
+            <rect x="200" y="60" width="200" height="35" rx="6" fill="rgba(0,212,255,0.1)" stroke="#00d4ff" stroke-width="1"/>
+            <text x="300" y="82" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="bold">CrudRepository&lt;T, ID&gt;</text>
+
+            <line x1="300" y1="95" x2="300" y2="110" stroke="#00d4ff" stroke-width="1.5"/>
+
+            <rect x="170" y="110" width="260" height="25" rx="6" fill="rgba(124,58,237,0.15)" stroke="#7c3aed" stroke-width="1"/>
+            <text x="300" y="127" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="bold">JpaRepository&lt;T, ID&gt; ← USE THIS</text>
+          </svg>
+        </div>
+        <p><code>JpaRepository</code> extends <code>CrudRepository</code> and adds JPA-specific operations like <strong>flush()</strong>, <strong>saveAndFlush()</strong>, <strong>findAll(Pageable)</strong>, and batch deletes.</p>
+        <pre><span class="annotation">@Repository</span>
+<span class="keyword">public interface</span> <span class="type">UserRepository</span> <span class="keyword">extends</span> <span class="type">JpaRepository</span>&lt;<span class="type">User</span>, <span class="type">Long</span>&gt; {
+    <span class="comment">// Spring generates the query automatically!</span>
+    <span class="type">List</span>&lt;<span class="type">User</span>&gt; <span class="method">findByEmail</span>(<span class="type">String</span> email);
+    <span class="type">Optional</span>&lt;<span class="type">User</span>&gt; <span class="method">findByUsernameAndActive</span>(<span class="type">String</span> username, <span class="type">boolean</span> active);
+
+    <span class="annotation">@Query</span>(<span class="string">"SELECT u FROM User u WHERE u.age > :age"</span>)
+    <span class="type">List</span>&lt;<span class="type">User</span>&gt; <span class="method">findUsersOlderThan</span>(<span class="annotation">@Param</span>(<span class="string">"age"</span>) <span class="type">int</span> age);
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q20: Security -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q20</span>
+      <span class="q-text">How does Spring Security work? What is the Filter Chain?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-adv">Advanced</span><span class="tag tag-hot">🔥 Senior Level</span></div>
+        <div class="flow">
+          <div class="flow-step">HTTP Request</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Security<br>Filter Chain</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Authentication<br>Manager</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">UserDetails<br>Service</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">SecurityContext<br>(Thread-local)</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">Controller</div>
+        </div>
+        <pre><span class="annotation">@Bean</span>
+<span class="keyword">public</span> <span class="type">SecurityFilterChain</span> <span class="method">filterChain</span>(<span class="type">HttpSecurity</span> http) <span class="keyword">throws</span> <span class="type">Exception</span> {
+    <span class="keyword">return</span> http
+        .<span class="method">authorizeHttpRequests</span>(auth -> auth
+            .<span class="method">requestMatchers</span>(<span class="string">"/public/**"</span>).<span class="method">permitAll</span>()
+            .<span class="method">requestMatchers</span>(<span class="string">"/admin/**"</span>).<span class="method">hasRole</span>(<span class="string">"ADMIN"</span>)
+            .<span class="method">anyRequest</span>().<span class="method">authenticated</span>()
+        )
+        .<span class="method">sessionManagement</span>(s -> s.<span class="method">sessionCreationPolicy</span>(<span class="type">STATELESS</span>))
+        .<span class="method">oauth2ResourceServer</span>(<span class="type">OAuth2ResourceServerConfigurer</span>::<span class="method">jwt</span>)
+        .<span class="method">build</span>();
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q21: Circular dependency -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q21</span>
+      <span class="q-text">What is a circular dependency? How to fix it?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-adv">Advanced</span></div>
+        <p>A circular dependency occurs when <strong>Bean A depends on Bean B, and Bean B depends on Bean A</strong>. With constructor injection, Spring throws an error at startup.</p>
+        <div class="warning-box">
+          <div class="hl-title">🔧 Solutions</div>
+          <p>1. <strong>Redesign</strong> — extract shared logic to a 3rd bean (best solution)<br>
+          2. <strong>@Lazy</strong> — delay initialization of one bean<br>
+          3. <strong>Setter injection</strong> — Spring resolves it (but hides design problem)<br>
+          4. <strong>@PostConstruct</strong> — manually wire after construction</p>
+        </div>
+        <pre><span class="annotation">@Service</span>
+<span class="keyword">class</span> <span class="type">ServiceA</span> {
+    <span class="annotation">@Autowired</span> <span class="annotation">@Lazy</span>  <span class="comment">// Delay B's init</span>
+    <span class="keyword">private</span> <span class="type">ServiceB</span> serviceB;
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q22: @Value and @ConfigurationProperties -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q22</span>
+      <span class="q-text">@Value vs @ConfigurationProperties — when to use which?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span></div>
+        <pre><span class="comment">// @Value — single properties</span>
+<span class="annotation">@Value</span>(<span class="string">"${app.name}"</span>)
+<span class="keyword">private</span> <span class="type">String</span> appName;
+
+<span class="annotation">@Value</span>(<span class="string">"${server.port:8080}"</span>)  <span class="comment">// with default value</span>
+<span class="keyword">private int</span> port;
+
+<span class="comment">// @ConfigurationProperties — grouped config (PREFERRED for many props)</span>
+<span class="annotation">@ConfigurationProperties</span>(prefix = <span class="string">"app.mail"</span>)
+<span class="keyword">public class</span> <span class="type">MailProperties</span> {
+    <span class="keyword">private</span> <span class="type">String</span> host;
+    <span class="keyword">private int</span> port;
+    <span class="keyword">private</span> <span class="type">String</span> username;
+    <span class="comment">// getters &amp; setters...</span>
+}</pre>
+        <table class="compare-table">
+          <thead><tr><th></th><th>@Value</th><th>@ConfigurationProperties</th></tr></thead>
+          <tbody>
+            <tr><td>Use for</td><td>Single property</td><td>Group of related properties</td></tr>
+            <tr><td>Type-safe</td><td>Limited</td><td>Yes, full binding</td></tr>
+            <tr><td>Validation</td><td>No</td><td>Yes, with @Validated</td></tr>
+            <tr><td>IDE Support</td><td>Basic</td><td>Excellent</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q23: Embedded server -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q23</span>
+      <span class="q-text">How does Spring Boot's embedded server work? How to switch from Tomcat to Jetty?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span></div>
+        <p>Spring Boot embeds Tomcat by default in <code>spring-boot-starter-web</code>. To switch, exclude Tomcat and add Jetty:</p>
+        <pre><span class="comment">&lt;!-- pom.xml --&gt;</span>
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;exclusions&gt;
+        &lt;exclusion&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-tomcat&lt;/artifactId&gt;
+        &lt;/exclusion&gt;
+    &lt;/exclusions&gt;
+&lt;/dependency&gt;
+
+&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-jetty&lt;/artifactId&gt;
+&lt;/dependency&gt;</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q24: @Bean vs @Component -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q24</span>
+      <span class="q-text">What is the difference between @Bean and @Component?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-core">Core</span><span class="tag tag-hot">🔥 Frequent</span></div>
+        <table class="compare-table">
+          <thead><tr><th>Feature</th><th>@Component</th><th>@Bean</th></tr></thead>
+          <tbody>
+            <tr><td>Applied on</td><td>Class level</td><td>Method level (in @Configuration)</td></tr>
+            <tr><td>Control</td><td>Less control over instantiation</td><td>Full control over creation</td></tr>
+            <tr><td>Third-party</td><td>Cannot use on 3rd-party classes</td><td>Can register any object as bean</td></tr>
+            <tr><td>Scanning</td><td>Auto-detected via @ComponentScan</td><td>Must be in @Configuration class</td></tr>
+          </tbody>
+        </table>
+        <pre><span class="comment">// @Bean — used for 3rd-party classes or custom creation logic</span>
+<span class="annotation">@Configuration</span>
+<span class="keyword">public class</span> <span class="type">AppConfig</span> {
+    <span class="annotation">@Bean</span>
+    <span class="keyword">public</span> <span class="type">ObjectMapper</span> <span class="method">objectMapper</span>() {
+        <span class="keyword">return new</span> <span class="type">ObjectMapper</span>()
+            .<span class="method">enable</span>(<span class="type">SerializationFeature</span>.INDENT_OUTPUT);
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q25: CommandLineRunner -->
+  <div class="qa-card">
+    <div class="qa-question" onclick="toggle(this)">
+      <span class="q-num">Q25</span>
+      <span class="q-text">What is CommandLineRunner? When to use it?</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="qa-answer">
+      <div class="answer-body">
+        <div class="tags"><span class="tag tag-boot">Boot</span></div>
+        <p><code>CommandLineRunner</code> (and <code>ApplicationRunner</code>) runs code <strong>after the Spring context is fully loaded</strong> but before the app starts accepting requests. Perfect for data seeding, initialization tasks, or startup validation.</p>
+        <pre><span class="annotation">@Component</span>
+<span class="keyword">public class</span> <span class="type">DataSeeder</span> <span class="keyword">implements</span> <span class="type">CommandLineRunner</span> {
+    <span class="annotation">@Autowired</span>
+    <span class="keyword">private</span> <span class="type">UserRepository</span> userRepo;
+
+    <span class="annotation">@Override</span>
+    <span class="keyword">public void</span> <span class="method">run</span>(<span class="type">String</span>... args) {
+        <span class="keyword">if</span> (userRepo.<span class="method">count</span>() == 0) {
+            userRepo.<span class="method">save</span>(<span class="keyword">new</span> <span class="type">User</span>(<span class="string">"admin"</span>, <span class="string">"admin@app.com"</span>));
+            System.out.println(<span class="string">"✅ Default admin user created"</span>);
+        }
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- END CONTAINER -->
+</div>
+
+<footer>
+  <p>📋 Spring Core &amp; Spring Boot Interview Questions — 2025 Edition</p>
+  <p style="margin-top:8px">Sources: <strong>GeeksforGeeks · InterviewBit · JavaCodeGeeks · TechWithKP</strong></p>
+  <p style="margin-top:8px; color: #475569">All questions curated from real interview reports across top tech companies</p>
+</footer>
+
+<script>
+function toggle(questionEl) {
+  const card = questionEl.closest('.qa-card');
+  card.classList.toggle('open');
+}
+
+// Open first card by default
+document.querySelectorAll('.qa-card')[0].classList.add('open');
+
+// Staggered animation on load
+document.querySelectorAll('.qa-card').forEach((card, i) => {
+  card.style.animationDelay = (i * 0.04) + 's';
+});
+</script>
+</body>
+</html>
